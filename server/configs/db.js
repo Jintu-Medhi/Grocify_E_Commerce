@@ -1,13 +1,14 @@
 import mongoose from "mongoose";
 
 const connectDB = async ()=>{
-    try {
-        mongoose.connection.on('connected', ()=> console.log("Database Connected")
-        );
-        await mongoose.connect(`${process.env.MONGODB_URI}/greencart`)
-    } catch (error) {
-        console.error(error.message);
+    const mongoUri = process.env.MONGODB_URI;
+
+    if (!mongoUri) {
+        throw new Error('MONGODB_URI is not configured');
     }
+
+    mongoose.connection.on('connected', ()=> console.log("Database Connected"));
+    await mongoose.connect(mongoUri, { dbName: 'greencart' });
 }
 
 
